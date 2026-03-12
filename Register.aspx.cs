@@ -9,7 +9,7 @@ namespace KumariCinema
         protected void Page_Load(object sender, EventArgs e)
         {
             if (Session["UserID"] != null)
-                Response.Redirect("User/Dashboard.aspx");
+                Response.Redirect("User/Userdashboard.aspx"); 
         }
 
         protected void btnRegister_Click(object sender, EventArgs e)

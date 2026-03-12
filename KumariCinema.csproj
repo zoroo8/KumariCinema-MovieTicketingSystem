@@ -116,26 +116,56 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Admin\Booking.aspx" />
+    <Content Include="Admin\Bookings.aspx" />
+    <Content Include="Admin\ComplexOccupancy.aspx" />
+    <Content Include="Admin\ComplexTheaterMovies.aspx" />
+    <Content Include="Admin\ComplexUserTicket.aspx" />
     <Content Include="Admin\Dashboard.aspx" />
     <Content Include="Admin\Halls.aspx" />
     <Content Include="Admin\Movies.aspx" />
     <Content Include="Admin\Pricing.aspx" />
     <Content Include="Admin\Shows.aspx" />
     <Content Include="Admin\Theater.aspx" />
+    <Content Include="Admin\Tickets.aspx" />
     <Content Include="Image\Logo\kumaricinemas.png" />
     <Content Include="Login.aspx" />
     <Content Include="Register.aspx" />
     <Content Include="Admin\Users.aspx" />
+    <Content Include="User\Moviedetail.aspx" />
+    <Content Include="User\MyBookings.aspx" />
+    <Content Include="User\Profile.aspx" />
+    <Content Include="User\Seatselection.aspx" />
+    <Content Include="User\Userdashboard.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Admin\Booking.aspx.cs">
-      <DependentUpon>Booking.aspx</DependentUpon>
+    <Compile Include="Admin\Bookings.aspx.cs">
+      <DependentUpon>Bookings.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Admin\Booking.aspx.designer.cs">
-      <DependentUpon>Booking.aspx</DependentUpon>
+    <Compile Include="Admin\Bookings.aspx.designer.cs">
+      <DependentUpon>Bookings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\ComplexOccupancy.aspx.cs">
+      <DependentUpon>ComplexOccupancy.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ComplexOccupancy.aspx.designer.cs">
+      <DependentUpon>ComplexOccupancy.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\ComplexTheaterMovies.aspx.cs">
+      <DependentUpon>ComplexTheaterMovies.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ComplexTheaterMovies.aspx.designer.cs">
+      <DependentUpon>ComplexTheaterMovies.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\ComplexUserTicket.aspx.cs">
+      <DependentUpon>ComplexUserTicket.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ComplexUserTicket.aspx.designer.cs">
+      <DependentUpon>ComplexUserTicket.aspx</DependentUpon>
     </Compile>
     <Compile Include="Admin\Dashboard.aspx.cs">
       <DependentUpon>Dashboard.aspx</DependentUpon>
@@ -179,6 +209,13 @@
     <Compile Include="Admin\Theater.aspx.designer.cs">
       <DependentUpon>Theater.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Admin\Tickets.aspx.cs">
+      <DependentUpon>Tickets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Tickets.aspx.designer.cs">
+      <DependentUpon>Tickets.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -201,6 +238,41 @@
     <Compile Include="Admin\Users.aspx.designer.cs">
       <DependentUpon>Users.aspx</DependentUpon>
     </Compile>
+    <Compile Include="User\Moviedetail.aspx.cs">
+      <DependentUpon>Moviedetail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\Moviedetail.aspx.designer.cs">
+      <DependentUpon>Moviedetail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\MyBookings.aspx.cs">
+      <DependentUpon>MyBookings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\MyBookings.aspx.designer.cs">
+      <DependentUpon>MyBookings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\Profile.aspx.cs">
+      <DependentUpon>Profile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\Profile.aspx.designer.cs">
+      <DependentUpon>Profile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\Seatselection.aspx.cs">
+      <DependentUpon>Seatselection.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\Seatselection.aspx.designer.cs">
+      <DependentUpon>Seatselection.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\Userdashboard.aspx.cs">
+      <DependentUpon>Userdashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\Userdashboard.aspx.designer.cs">
+      <DependentUpon>Userdashboard.aspx</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="libman.json" />
@@ -214,7 +286,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Image\Movies\" />
-    <Folder Include="User\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Theaters.aspx.cs" Inherits="KumariCinema.Admin.Theaters" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Theater.aspx.cs" Inherits="KumariCinema.Admin.Theaters" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
@@ -15,7 +15,23 @@
         body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
         form { display: flex; min-height: 100vh; width: 100%; }
 
-        .sidebar { width: 240px; min-height: 100vh; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; }
+        .sidebar {
+            width: 240px;
+            min-height: 100vh;
+            height: 100vh;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            overflow-y: auto;
+        }
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar::-webkit-scrollbar-track { background: transparent; }
+        .sidebar::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
         .sidebar-logo { padding: 20px 20px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 10px; }
         .logo-img-wrap { width: 140px; display: flex; align-items: center; justify-content: center; }
         .logo-img-wrap img { width: 100%; height: auto; object-fit: contain; display: block; border-radius: 8px; }
@@ -98,15 +114,23 @@
         <nav class="sidebar-nav">
             <div class="nav-section">Main</div>
             <a class="nav-item" href="Dashboard.aspx"><span class="icon">📊</span> Dashboard</a>
+
             <div class="nav-section">Manage</div>
             <a class="nav-item" href="Movies.aspx"><span class="icon">🎥</span> Movies</a>
-            <a class="nav-item active" href="Theater.aspx"><span class="icon">🏛️</span> Theaters</a>
+            <a class="nav-item" href="Theater.aspx"><span class="icon">🏛️</span> Theaters</a>
             <a class="nav-item" href="Halls.aspx"><span class="icon">🪑</span> Halls</a>
             <a class="nav-item" href="Shows.aspx"><span class="icon">📅</span> Shows</a>
             <a class="nav-item" href="Pricing.aspx"><span class="icon">💰</span> Pricing</a>
+            <a class="nav-item" href="Tickets.aspx"><span class="icon">🎫</span> Tickets</a>
+
             <div class="nav-section">Reports</div>
-            <a class="nav-item" href="Booking.aspx"><span class="icon">🎟️</span> Bookings</a>
+            <a class="nav-item" href="Bookings.aspx"><span class="icon">🎟️</span> Bookings</a>
             <a class="nav-item" href="Users.aspx"><span class="icon">👥</span> Users</a>
+
+            <div class="nav-section">Complex Reports</div>
+            <a class="nav-item" href="ComplexUserTicket.aspx"><span class="icon">👤</span> User Tickets</a>
+            <a class="nav-item" href="ComplexTheaterMovies.aspx"><span class="icon">🏛️</span> Theater Movies</a>
+            <a class="nav-item" href="ComplexOccupancy.aspx"><span class="icon">📊</span> Occupancy</a>
         </nav>
         <div class="sidebar-footer">
             <div class="admin-info">

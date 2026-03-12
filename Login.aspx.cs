@@ -13,7 +13,7 @@ namespace KumariCinema
                 if (Session["IsAdmin"].ToString() == "1")
                     Response.Redirect("Admin/Dashboard.aspx");
                 else
-                    Response.Redirect("User/Dashboard.aspx");
+                    Response.Redirect("User/Userdashboard.aspx");
             }
         }
 
@@ -58,7 +58,7 @@ namespace KumariCinema
                         if (reader["ISADMIN"].ToString() == "1")
                             Response.Redirect("Admin/Dashboard.aspx");
                         else
-                            Response.Redirect("User/Dashboard.aspx");
+                            Response.Redirect("User/Userdashboard.aspx");
                     }
                     else
                     {

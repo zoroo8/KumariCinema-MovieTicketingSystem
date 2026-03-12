@@ -15,7 +15,10 @@
         body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
         form { display: flex; min-height: 100vh; width: 100%; }
 
-        .sidebar { width: 240px; min-height: 100vh; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; }
+        .sidebar { width: 240px; min-height: 100vh; height: 100vh; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; overflow-y: auto; }
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar::-webkit-scrollbar-track { background: transparent; }
+        .sidebar::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
         .sidebar-logo { padding: 20px 20px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 10px; }
         .logo-img-wrap { width: 140px; display: flex; align-items: center; justify-content: center; }
         .logo-img-wrap img { width: 100%; height: auto; object-fit: contain; display: block; border-radius: 8px; }
@@ -53,6 +56,7 @@
         td { padding: 11px 16px; border-bottom: 1px solid #1a1a1a; color: #ccc; vertical-align: middle; }
         tr:last-child td { border-bottom: none; }
         tr:hover td { background: var(--surface2); }
+        .editing-row td { background: rgba(232,180,0,0.04) !important; border-bottom: 1px solid rgba(232,180,0,0.2) !important; }
 
         .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; }
         .badge-confirmed  { background: rgba(64,192,112,0.15); color: var(--success); }
@@ -60,11 +64,24 @@
         .badge-cancelled  { background: rgba(232,64,64,0.15);  color: var(--danger); }
         .badge-paid       { background: rgba(64,192,112,0.15); color: var(--success); }
         .badge-unpaid     { background: rgba(232,64,64,0.15);  color: var(--danger); }
+        .badge-refunded   { background: rgba(160,125,0,0.15);  color: #cca800; }
 
         .booking-id { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: var(--gold); letter-spacing: 1px; }
         .user-name  { font-weight: 600; color: #fff; }
         .user-email { font-size: 0.75rem; color: var(--muted); margin-top: 1px; }
 
+        select { background: #2a2a2a; border: 1px solid #555; border-radius: 5px; color: #fff; font-size: 0.82rem; padding: 5px 8px; font-family: 'DM Sans', sans-serif; outline: none; }
+        select:focus { border-color: var(--gold); }
+        select option { background: #222; }
+
+        .td-actions { display: flex; gap: 8px; }
+        .btn-edit   { padding: 5px 12px; background: transparent; color: var(--gold); border: 1px solid var(--gold-dim); border-radius: 5px; font-size: 0.75rem; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+        .btn-edit:hover { background: rgba(232,180,0,0.1); }
+        .btn-save   { padding: 5px 12px; background: var(--success); color: #111; border: none; border-radius: 5px; font-size: 0.75rem; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+        .btn-cancel { padding: 5px 12px; background: transparent; color: var(--muted); border: 1px solid #444; border-radius: 5px; font-size: 0.75rem; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+        .msg-success { color: var(--success); font-size: 0.82rem; padding: 10px 20px; }
+        .msg-error   { color: var(--danger);  font-size: 0.82rem; padding: 10px 20px; }
         .empty { padding: 40px 20px; text-align: center; color: var(--muted); font-size: 0.85rem; }
     </style>
 </head>
@@ -87,13 +104,18 @@
             <a class="nav-item" href="Dashboard.aspx"><span class="icon">📊</span> Dashboard</a>
             <div class="nav-section">Manage</div>
             <a class="nav-item" href="Movies.aspx"><span class="icon">🎥</span> Movies</a>
-            <a class="nav-item" href="Theaters.aspx"><span class="icon">🏛️</span> Theaters</a>
+            <a class="nav-item" href="Theater.aspx"><span class="icon">🏛️</span> Theaters</a>
             <a class="nav-item" href="Halls.aspx"><span class="icon">🪑</span> Halls</a>
             <a class="nav-item" href="Shows.aspx"><span class="icon">📅</span> Shows</a>
             <a class="nav-item" href="Pricing.aspx"><span class="icon">💰</span> Pricing</a>
+            <a class="nav-item" href="Tickets.aspx"><span class="icon">🎫</span> Tickets</a>
             <div class="nav-section">Reports</div>
             <a class="nav-item active" href="Bookings.aspx"><span class="icon">🎟️</span> Bookings</a>
             <a class="nav-item" href="Users.aspx"><span class="icon">👥</span> Users</a>
+            <div class="nav-section">Complex Reports</div>
+            <a class="nav-item" href="ComplexUserTicket.aspx"><span class="icon">👤</span> User Tickets</a>
+            <a class="nav-item" href="ComplexTheaterMovies.aspx"><span class="icon">🏛️</span> Theater Movies</a>
+            <a class="nav-item" href="ComplexOccupancy.aspx"><span class="icon">📊</span> Occupancy</a>
         </nav>
         <div class="sidebar-footer">
             <div class="admin-info">
@@ -116,56 +138,110 @@
         </div>
 
         <div class="content">
+            <asp:Label ID="lblMessage" runat="server" Visible="false" />
+
             <div class="panel">
                 <div class="panel-header">
                     <div class="panel-title">🎟️ All Bookings</div>
                     <span class="total-badge">Total: <asp:Literal ID="litTotal" runat="server" Text="0" /></span>
                 </div>
 
-                <asp:Repeater ID="rptBookings" runat="server">
-                    <HeaderTemplate>
-                        <table>
-                            <tr>
-                                <th>#</th>
-                                <th>Customer</th>
-                                <th>Movie</th>
-                                <th>Theater / Hall</th>
-                                <th>Show Date</th>
-                                <th>Show Time</th>
-                                <th>Booked On</th>
-                                <th>Status</th>
-                                <th>Payment</th>
-                            </tr>
-                    </HeaderTemplate>
-                    <ItemTemplate>
-                        <tr>
-                            <td><span class="booking-id">#<%# Eval("BOOKINGID") %></span></td>
-                            <td>
+                <asp:GridView ID="gvBookings" runat="server"
+                    AutoGenerateColumns="false"
+                    DataKeyNames="BOOKINGID"
+                    OnRowEditing="gvBookings_RowEditing"
+                    OnRowUpdating="gvBookings_RowUpdating"
+                    OnRowCancelingEdit="gvBookings_RowCancelingEdit"
+                    OnRowDataBound="gvBookings_RowDataBound"
+                    GridLines="None">
+                    <Columns>
+
+                        <asp:TemplateField HeaderText="#">
+                            <ItemTemplate>
+                                <span class="booking-id">#<%# Eval("BOOKINGID") %></span>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
+                        <asp:TemplateField HeaderText="Customer">
+                            <ItemTemplate>
                                 <div class="user-name"><%# Eval("USERFIRSTNAME") %> <%# Eval("USERLASTNAME") %></div>
                                 <div class="user-email"><%# Eval("USEREMAIL") %></div>
-                            </td>
-                            <td><strong style="color:#fff;"><%# Eval("TITLE") %></strong></td>
-                            <td>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
+                        <asp:TemplateField HeaderText="Movie">
+                            <ItemTemplate>
+                                <strong style="color:#fff;"><%# Eval("TITLE") %></strong>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
+                        <asp:TemplateField HeaderText="Theater / Hall">
+                            <ItemTemplate>
                                 <%# Eval("THEATERNAME") %><br/>
                                 <span style="font-size:0.75rem;color:var(--muted);">Hall <%# Eval("HALLNO") %></span>
-                            </td>
-                            <td><%# Eval("SHOWDATE", "{0:dd MMM yyyy}") %></td>
-                            <td><%# Eval("SHOWTIME") %></td>
-                            <td><%# Eval("BOOKINGDATE", "{0:dd MMM yyyy}") %></td>
-                            <td>
-                                <span class='badge badge-<%# Eval("BOOKINGSTATUS").ToString().ToLower() %>'>
-                                    <%# Eval("BOOKINGSTATUS") %>
-                                </span>
-                            </td>
-                            <td>
-                                <span class='badge <%# Eval("PAYMENTSTATUS").ToString().ToLower() == "paid" ? "badge-paid" : "badge-unpaid" %>'>
-                                    <%# Eval("PAYMENTSTATUS") %>
-                                </span>
-                            </td>
-                        </tr>
-                    </ItemTemplate>
-                    <FooterTemplate></table></FooterTemplate>
-                </asp:Repeater>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
+                        <asp:TemplateField HeaderText="Show Date">
+                            <ItemTemplate>
+                                <%# Eval("SHOWDATE") != DBNull.Value ? Convert.ToDateTime(Eval("SHOWDATE")).ToString("dd MMM yyyy") : "—" %>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
+                        <asp:TemplateField HeaderText="Show Time">
+                            <ItemTemplate><%# Eval("SHOWTIME") %></ItemTemplate>
+                        </asp:TemplateField>
+
+                        <asp:TemplateField HeaderText="Booked On">
+                            <ItemTemplate>
+                                <%# Eval("BOOKINGDATE") != DBNull.Value ? Convert.ToDateTime(Eval("BOOKINGDATE")).ToString("dd MMM yyyy") : "—" %>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
+                        <%-- BOOKING STATUS — read/edit --%>
+                        <asp:TemplateField HeaderText="Booking Status">
+                            <ItemTemplate>
+                                <%# GetBookingBadge(Eval("BOOKINGSTATUS")) %>
+                            </ItemTemplate>
+                            <EditItemTemplate>
+                                <asp:DropDownList ID="ddlBookingStatus" runat="server">
+                                    <asp:ListItem Value="Pending"   Text="Pending" />
+                                    <asp:ListItem Value="Confirmed" Text="Confirmed" />
+                                    <asp:ListItem Value="Cancelled" Text="Cancelled" />
+                                </asp:DropDownList>
+                            </EditItemTemplate>
+                        </asp:TemplateField>
+
+                        <%-- PAYMENT STATUS — read/edit --%>
+                        <asp:TemplateField HeaderText="Payment">
+                            <ItemTemplate>
+                                <%# GetPaymentBadge(Eval("PAYMENTSTATUS")) %>
+                            </ItemTemplate>
+                            <EditItemTemplate>
+                                <asp:DropDownList ID="ddlPaymentStatus" runat="server">
+                                    <asp:ListItem Value="Unpaid"   Text="Unpaid" />
+                                    <asp:ListItem Value="Paid"     Text="Paid" />
+                                    <asp:ListItem Value="Refunded" Text="Refunded" />
+                                </asp:DropDownList>
+                            </EditItemTemplate>
+                        </asp:TemplateField>
+
+                        <asp:TemplateField HeaderText="Actions">
+                            <ItemTemplate>
+                                <div class="td-actions">
+                                    <asp:LinkButton runat="server" CommandName="Edit" CssClass="btn-edit">✏️ Edit</asp:LinkButton>
+                                </div>
+                            </ItemTemplate>
+                            <EditItemTemplate>
+                                <div class="td-actions">
+                                    <asp:LinkButton runat="server" CommandName="Update" CssClass="btn-save">✔ Save</asp:LinkButton>
+                                    <asp:LinkButton runat="server" CommandName="Cancel" CssClass="btn-cancel">✕</asp:LinkButton>
+                                </div>
+                            </EditItemTemplate>
+                        </asp:TemplateField>
+
+                    </Columns>
+                </asp:GridView>
 
                 <asp:Panel ID="pnlEmpty" runat="server" CssClass="empty">No bookings yet.</asp:Panel>
             </div>

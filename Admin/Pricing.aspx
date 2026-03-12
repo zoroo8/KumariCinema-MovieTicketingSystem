@@ -15,7 +15,15 @@
         body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
         form { display: flex; min-height: 100vh; width: 100%; }
 
-        .sidebar { width: 240px; min-height: 100vh; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; }
+        .sidebar {
+            width: 240px; min-height: 100vh; height: 100vh;
+            background: var(--surface); border-right: 1px solid var(--border);
+            display: flex; flex-direction: column;
+            position: fixed; top: 0; left: 0; bottom: 0; overflow-y: auto;
+        }
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar::-webkit-scrollbar-track { background: transparent; }
+        .sidebar::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
         .sidebar-logo { padding: 20px 20px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 10px; }
         .logo-img-wrap { width: 140px; display: flex; align-items: center; justify-content: center; }
         .logo-img-wrap img { width: 100%; height: auto; object-fit: contain; display: block; border-radius: 8px; }
@@ -47,20 +55,12 @@
         .panel-header { padding: 16px 20px; border-bottom: 1px solid var(--border); }
         .panel-title { font-size: 0.88rem; font-weight: 600; letter-spacing: 0.5px; }
         .panel-body { padding: 24px; }
-
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
         .field { margin-bottom: 0; }
         label { display: block; color: #aaa; font-size: 0.78rem; margin-bottom: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
-
-        input[type="text"], input[type="number"] {
-            width: 100%; padding: 10px 14px; background: #222; border: 1px solid #444;
-            border-radius: 5px; color: #fff; font-size: 0.9rem; outline: none; font-family: 'DM Sans', sans-serif;
-        }
+        input[type="text"], input[type="number"] { width: 100%; padding: 10px 14px; background: #222; border: 1px solid #444; border-radius: 5px; color: #fff; font-size: 0.9rem; outline: none; font-family: 'DM Sans', sans-serif; }
         input[type="text"]:focus, input[type="number"]:focus { border-color: var(--gold); }
-
-        /* hint text under the type field */
         .field-hint { font-size: 0.72rem; color: var(--muted); margin-top: 5px; }
-
         .btn-primary { padding: 10px 24px; background: var(--gold); color: #111; border: none; border-radius: 5px; font-size: 0.9rem; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; }
         .btn-primary:hover { background: var(--gold-dim); }
         .btn-danger { padding: 6px 14px; background: transparent; color: var(--danger); border: 1px solid var(--danger); border-radius: 5px; font-size: 0.78rem; cursor: pointer; font-family: 'DM Sans', sans-serif; }
@@ -71,10 +71,8 @@
         .btn-cancel { padding: 6px 14px; background: transparent; color: var(--muted); border: 1px solid #444; border-radius: 5px; font-size: 0.78rem; cursor: pointer; font-family: 'DM Sans', sans-serif; }
         .form-actions { margin-top: 20px; display: flex; align-items: center; gap: 12px; }
         .td-actions { display: flex; gap: 8px; }
-
         .msg-success { color: var(--success); font-size: 0.85rem; }
         .msg-error   { color: var(--danger);  font-size: 0.85rem; }
-
         table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
         th { padding: 10px 16px; text-align: left; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 500; border-bottom: 1px solid var(--border); }
         td { padding: 10px 16px; border-bottom: 1px solid #1a1a1a; color: #ccc; vertical-align: middle; }
@@ -82,13 +80,10 @@
         tr:hover td { background: var(--surface2); }
         td input[type="text"], td input[type="number"] { padding: 6px 10px; font-size: 0.82rem; background: #2a2a2a; border: 1px solid #555; }
         td input[type="text"]:focus, td input[type="number"]:focus { border-color: var(--gold); }
-
         .price-tag { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: var(--gold); letter-spacing: 1px; }
         .type-badge { display: inline-block; background: rgba(232,180,0,0.1); color: var(--gold); border-radius: 20px; padding: 3px 12px; font-size: 0.78rem; font-weight: 600; }
         .empty { padding: 40px 20px; text-align: center; color: var(--muted); font-size: 0.85rem; }
         .editing-row td { background: rgba(232,180,0,0.04) !important; border-bottom: 1px solid rgba(232,180,0,0.2) !important; }
-
-        /* example tiers hint box */
         .hint-box { background: #1a1a1a; border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; margin-bottom: 20px; }
         .hint-box p { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
         .hint-examples { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -118,9 +113,14 @@
             <a class="nav-item" href="Halls.aspx"><span class="icon">🪑</span> Halls</a>
             <a class="nav-item" href="Shows.aspx"><span class="icon">📅</span> Shows</a>
             <a class="nav-item active" href="Pricing.aspx"><span class="icon">💰</span> Pricing</a>
+            <a class="nav-item" href="Tickets.aspx"><span class="icon">🎫</span> Tickets</a>
             <div class="nav-section">Reports</div>
-            <a class="nav-item" href="Booking.aspx"><span class="icon">🎟️</span> Bookings</a>
+            <a class="nav-item" href="Bookings.aspx"><span class="icon">🎟️</span> Bookings</a>
             <a class="nav-item" href="Users.aspx"><span class="icon">👥</span> Users</a>
+            <div class="nav-section">Complex Reports</div>
+            <a class="nav-item" href="ComplexUserTicket.aspx"><span class="icon">👤</span> User Tickets</a>
+            <a class="nav-item" href="ComplexTheaterMovies.aspx"><span class="icon">🏛️</span> Theater Movies</a>
+            <a class="nav-item" href="ComplexOccupancy.aspx"><span class="icon">📊</span> Occupancy</a>
         </nav>
         <div class="sidebar-footer">
             <div class="admin-info">
@@ -138,19 +138,26 @@
         <div class="topbar">
             <div>
                 <div class="page-title">Pricing</div>
-                <div class="page-sub">Define ticket pricing tiers assigned to shows</div>
+                <div class="page-sub">Manage ticket pricing tiers for shows</div>
             </div>
         </div>
 
         <div class="content">
 
-            <!-- ADD PRICING -->
             <div class="panel">
                 <div class="panel-header">
                     <div class="panel-title">💰 Add Pricing Tier</div>
                 </div>
                 <div class="panel-body">
-
+                    <div class="hint-box">
+                        <p>Example tiers you can create:</p>
+                        <div class="hint-examples">
+                            <span class="hint-chip">Weekday Normal — Rs. 300</span>
+                            <span class="hint-chip">Weekday Premium — Rs. 500</span>
+                            <span class="hint-chip">Weekend Normal — Rs. 400</span>
+                            <span class="hint-chip">Weekend Premium — Rs. 600</span>
+                        </div>
+                    </div>
                     <div class="form-grid">
                         <div class="field">
                             <label>Pricing Type *</label>
@@ -162,7 +169,6 @@
                             <asp:TextBox ID="txtPrice" runat="server" TextMode="Number" placeholder="e.g. 450" />
                         </div>
                     </div>
-
                     <div class="form-actions">
                         <asp:Button ID="btnAdd" runat="server" Text="Add Tier" CssClass="btn-primary" OnClick="btnAdd_Click" />
                         <asp:Label ID="lblMessage" runat="server" Visible="false" />
@@ -170,12 +176,10 @@
                 </div>
             </div>
 
-            <!-- ALL PRICING TIERS -->
             <div class="panel">
                 <div class="panel-header">
                     <div class="panel-title">📋 All Pricing Tiers</div>
                 </div>
-
                 <asp:GridView ID="gvPricing" runat="server"
                     AutoGenerateColumns="false"
                     DataKeyNames="PRICINGID"
@@ -186,9 +190,7 @@
                     OnRowDataBound="gvPricing_RowDataBound"
                     GridLines="None">
                     <Columns>
-
                         <asp:BoundField DataField="PRICINGID" HeaderText="ID" ReadOnly="true" />
-
                         <asp:TemplateField HeaderText="Pricing Type">
                             <ItemTemplate>
                                 <span class="type-badge"><%# Eval("PRICINGTYPE") %></span>
@@ -197,7 +199,6 @@
                                 <asp:TextBox ID="txtEditType" runat="server" Text='<%# Eval("PRICINGTYPE") %>' />
                             </EditItemTemplate>
                         </asp:TemplateField>
-
                         <asp:TemplateField HeaderText="Ticket Price">
                             <ItemTemplate>
                                 <span class="price-tag">Rs. <%# Eval("TICKETPRICE") %></span>
@@ -206,7 +207,6 @@
                                 <asp:TextBox ID="txtEditPrice" runat="server" Text='<%# Eval("TICKETPRICE") %>' TextMode="Number" style="width:100px;" />
                             </EditItemTemplate>
                         </asp:TemplateField>
-
                         <asp:TemplateField HeaderText="Actions">
                             <ItemTemplate>
                                 <div class="td-actions">
@@ -222,15 +222,13 @@
                                 </div>
                             </EditItemTemplate>
                         </asp:TemplateField>
-
                     </Columns>
                 </asp:GridView>
-
                 <asp:Panel ID="pnlEmpty" runat="server" CssClass="empty">No pricing tiers yet. Add one above to start assigning prices to shows.</asp:Panel>
             </div>
 
         </div>
-    </div>
+    </div><!-- end .main -->
 
 </form>
 </body>
