@@ -1,9 +1,10 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Profile.aspx.cs" Inherits="KumariCinema.User.Profile" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Profile.aspx.cs" Inherits="KumariCinema.User.Profile" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>KumariCinemas - My Profile</title>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <style>
         * { margin:0; padding:0; box-sizing:border-box; }
         :root { --bg:#0d0d0d; --surface:#161616; --surface2:#1f1f1f; --border:#2a2a2a; --gold:#e8b400; --gold-dim:#a07d00; --text:#f0f0f0; --muted:#666; --danger:#e84040; --success:#40c070; }
@@ -40,9 +41,9 @@
     <div class="topbar">
         <div class="logo">KUMARI CINEMAS</div>
         <div class="nav-links">
-            <a href="Userdashboard.aspx">🎬 Now Showing</a>
-            <a href="MyBookings.aspx">🎟️ My Bookings</a>
-            <a href="Profile.aspx" class="active">👤 Profile</a>
+            <a href="Userdashboard.aspx"><i class="fa-solid fa-clapperboard" style="margin-right:5px;"></i> Now Showing</a>
+            <a href="MyBookings.aspx"><i class="fa-solid fa-receipt" style="margin-right:5px;"></i> My Bookings</a>
+            <a href="Profile.aspx" class="active"><i class="fa-solid fa-user" style="margin-right:5px;"></i> Profile</a>
         </div>
         <div class="user-pill">
             <div class="avatar"><asp:Literal ID="litAvatar" runat="server" /></div>

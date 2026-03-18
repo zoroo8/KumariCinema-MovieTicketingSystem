@@ -1,9 +1,10 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="MovieDetail.aspx.cs" Inherits="KumariCinema.User.MovieDetail" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="MovieDetail.aspx.cs" Inherits="KumariCinema.User.MovieDetail" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>KumariCinemas - Showtimes</title>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root { --bg:#0d0d0d; --surface:#161616; --surface2:#1f1f1f; --border:#2a2a2a; --gold:#e8b400; --gold-dim:#a07d00; --text:#f0f0f0; --muted:#666; --danger:#e84040; --success:#40c070; }
@@ -24,7 +25,7 @@
         /* Movie hero */
         .movie-hero { display:flex; gap:28px; margin-bottom:36px; }
         .hero-poster { width:140px; height:200px; object-fit:cover; border-radius:8px; flex-shrink:0; background:#1a1a1a; }
-        .poster-placeholder { width:140px; height:200px; background:#1a1a1a; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:3rem; flex-shrink:0; }
+        .poster-placeholder { width:140px; height:200px; background:#1a1a1a; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:var(--muted); flex-shrink:0; }
         .hero-info { flex:1; }
         .hero-title { font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:2px; margin-bottom:8px; }
         .hero-meta { display:flex; gap:16px; flex-wrap:wrap; font-size:0.82rem; color:var(--muted); margin-bottom:12px; }
@@ -52,9 +53,9 @@
     <div class="topbar">
         <div class="logo">KUMARI CINEMAS</div>
         <div class="nav-links">
-            <a href="Userdashboard.aspx" class="active">🎬 Now Showing</a>
-            <a href="MyBookings.aspx">🎟️ My Bookings</a>
-            <a href="Profile.aspx">👤 Profile</a>
+            <a href="Userdashboard.aspx" class="active"><i class="fa-solid fa-clapperboard" style="margin-right:5px;"></i> Now Showing</a>
+            <a href="MyBookings.aspx"><i class="fa-solid fa-receipt" style="margin-right:5px;"></i> My Bookings</a>
+            <a href="Profile.aspx"><i class="fa-solid fa-user" style="margin-right:5px;"></i> Profile</a>
         </div>
         <div class="user-pill">
             <div class="avatar"><asp:Literal ID="litAvatar" runat="server" /></div>
@@ -64,7 +65,7 @@
     </div>
 
     <div class="content">
-        <a href="Userdashboard.aspx" class="back-link">← Back to movies</a>
+        <a href="Userdashboard.aspx" class="back-link"><i class="fa-solid fa-arrow-left" style="margin-right:6px;"></i> Back to movies</a>
 
         <asp:Panel ID="pnlMovie" runat="server">
             <div class="movie-hero">
@@ -72,9 +73,9 @@
                 <div class="hero-info">
                     <div class="hero-title"><asp:Literal ID="litTitle" runat="server" /></div>
                     <div class="hero-meta">
-                        <span>🎭 <asp:Literal ID="litGenre" runat="server" /></span>
-                        <span>⏱️ <asp:Literal ID="litDuration" runat="server" /> min</span>
-                        <span>📅 <asp:Literal ID="litRelease" runat="server" /></span>
+                        <span><i class="fa-solid fa-masks-theater" style="margin-right:4px;"></i><asp:Literal ID="litGenre" runat="server" /></span>
+                        <span><i class="fa-regular fa-clock" style="margin-right:4px;"></i><asp:Literal ID="litDuration" runat="server" /> min</span>
+                        <span><i class="fa-solid fa-calendar" style="margin-right:4px;"></i><asp:Literal ID="litRelease" runat="server" /></span>
                     </div>
                     <span class="lang-badge"><asp:Literal ID="litLanguage" runat="server" /></span>
                 </div>
@@ -95,7 +96,7 @@
                                 </div>
                                 <div class="show-price">Rs. <%# Eval("TicketPrice") != DBNull.Value ? Eval("TicketPrice") : "—" %></div>
                             </div>
-                            <a class="btn-select" href='SeatSelection.aspx?sid=<%# Eval("ShowID") %>'>Select →</a>
+                            <a class="btn-select" href='SeatSelection.aspx?sid=<%# Eval("ShowID") %>'>Book</a>
                         </div>
                     </ItemTemplate>
                 </asp:Repeater>

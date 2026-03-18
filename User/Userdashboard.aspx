@@ -1,9 +1,10 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Userdashboard.aspx.cs" Inherits="KumariCinema.User.Userdashboard" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Userdashboard.aspx.cs" Inherits="KumariCinema.User.Userdashboard" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>KumariCinemas - Now Showing</title>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
@@ -35,7 +36,7 @@
         .movie-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; display: block; transition: transform 0.15s, border-color 0.15s; }
         .movie-card:hover { transform: translateY(-4px); border-color: var(--gold-dim); }
         .movie-poster { width: 100%; aspect-ratio: 2/3; object-fit: cover; background: #1a1a1a; display: block; }
-        .poster-placeholder { width: 100%; aspect-ratio: 2/3; background: #1a1a1a; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+        .poster-placeholder { width: 100%; aspect-ratio: 2/3; background: #1a1a1a; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--muted); }
         .movie-info { padding: 12px; }
         .movie-title { font-weight: 600; font-size: 0.88rem; color: var(--text); margin-bottom: 4px; line-height: 1.3; }
         .movie-genre { font-size: 0.72rem; color: var(--muted); margin-bottom: 8px; }
@@ -53,9 +54,9 @@
     <div class="topbar">
         <div class="logo">KUMARI CINEMAS</div>
         <div class="nav-links">
-            <a href="Userdashboard.aspx" class="active">🎬 Now Showing</a>
-            <a href="MyBookings.aspx">🎟️ My Bookings</a>
-            <a href="Profile.aspx">👤 Profile</a>
+            <a href="Userdashboard.aspx" class="active"><i class="fa-solid fa-clapperboard" style="margin-right:5px;"></i> Now Showing</a>
+            <a href="MyBookings.aspx"><i class="fa-solid fa-receipt" style="margin-right:5px;"></i> My Bookings</a>
+            <a href="Profile.aspx"><i class="fa-solid fa-user" style="margin-right:5px;"></i> Profile</a>
         </div>
         <div class="user-pill">
             <div class="avatar"><asp:Literal ID="litAvatar" runat="server" /></div>
@@ -74,7 +75,7 @@
                     <a class="movie-card" href='MovieDetail.aspx?mid=<%# Eval("MovieID") %>'>
                         <%# Eval("PosterImage") != DBNull.Value && !string.IsNullOrEmpty(Eval("PosterImage").ToString())
                             ? "<img class='movie-poster' src='../Image/Movies/" + Eval("PosterImage") + "' onerror=\"this.style.display='none'\" />"
-                            : "<div class='poster-placeholder'>🎬</div>" %>
+                            : "<div class='poster-placeholder'><i class='fa-solid fa-film'></i></div>" %>
                         <div class="movie-info">
                             <div class="movie-title"><%# Eval("Title") %></div>
                             <div class="movie-genre"><%# Eval("Genre") %> · <%# Eval("Duration") %> min</div>
@@ -87,7 +88,7 @@
         </div>
 
         <asp:Panel ID="pnlEmpty" runat="server" CssClass="empty" Visible="false">
-            <div class="empty-icon">🎬</div>
+            <div class="empty-icon"><i class="fa-solid fa-film"></i></div>
             <div>No movies currently showing. Check back soon!</div>
         </asp:Panel>
     </div>

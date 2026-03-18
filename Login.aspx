@@ -52,11 +52,12 @@
         .link { text-align: center; margin-top: 18px; color: #888; font-size: 0.83rem; }
         .link a { color: #e8b400; text-decoration: none; }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 </head>
 <body>
     <form id="form1" runat="server">
         <div class="box">
-            <h2>🎬 KumariCinemas</h2>
+            <h2><i class="fa-solid fa-clapperboard" style="color:#e8b400; margin-right:8px;"></i>KumariCinemas</h2>
             <div class="sub">Sign in to your account</div>
 
             <div class="field">

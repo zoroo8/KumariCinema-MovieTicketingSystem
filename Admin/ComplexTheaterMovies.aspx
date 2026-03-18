@@ -4,6 +4,7 @@
 <head runat="server">
     <title>KumariCinemas - Theater Movies Report</title>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
@@ -31,7 +32,7 @@
         .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 24px; color: #999; text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: all 0.15s; border-left: 3px solid transparent; }
         .nav-item:hover { color: var(--text); background: var(--surface2); }
         .nav-item.active { color: var(--gold); border-left-color: var(--gold); background: rgba(232,180,0,0.06); }
-        .nav-item .icon { font-size: 1rem; width: 18px; text-align: center; }
+        .nav-item .icon { width: 18px; text-align: center; display:flex; align-items:center; justify-content:center; font-size:0.95rem; }
         .sidebar-footer { padding: 16px 24px; border-top: 1px solid var(--border); }
         .admin-info { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
         .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #111; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
@@ -62,7 +63,7 @@
 
         /* Theater info card */
         .theater-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 24px; display: flex; align-items: center; gap: 20px; }
-        .theater-icon { width: 52px; height: 52px; border-radius: 10px; background: rgba(232,180,0,0.1); border: 1px solid rgba(232,180,0,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; }
+        .theater-icon { width: 52px; height: 52px; border-radius: 10px; background: rgba(232,180,0,0.1); border: 1px solid rgba(232,180,0,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--gold); flex-shrink: 0; }
         .theater-details { flex: 1; }
         .theater-name { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
         .theater-city { font-size: 0.85rem; color: var(--muted); }
@@ -110,21 +111,21 @@
         </div>
         <nav class="sidebar-nav">
             <div class="nav-section">Main</div>
-            <a class="nav-item" href="Dashboard.aspx"><span class="icon">📊</span> Dashboard</a>
+            <a class="nav-item" href="Dashboard.aspx"><span class="icon"><i class="fa-solid fa-chart-line"></i></span> Dashboard</a>
             <div class="nav-section">Manage</div>
-            <a class="nav-item" href="Movies.aspx"><span class="icon">🎥</span> Movies</a>
-            <a class="nav-item" href="Theater.aspx"><span class="icon">🏛️</span> Theaters</a>
-            <a class="nav-item" href="Halls.aspx"><span class="icon">🪑</span> Halls</a>
-            <a class="nav-item" href="Shows.aspx"><span class="icon">📅</span> Shows</a>
-            <a class="nav-item" href="Pricing.aspx"><span class="icon">💰</span> Pricing</a>
-            <a class="nav-item" href="Tickets.aspx"><span class="icon">🎫</span> Tickets</a>
+            <a class="nav-item" href="Movies.aspx"><span class="icon"><i class="fa-solid fa-film"></i></span> Movies</a>
+            <a class="nav-item" href="Theater.aspx"><span class="icon"><i class="fa-solid fa-building"></i></span> Theaters</a>
+            <a class="nav-item" href="Halls.aspx"><span class="icon"><i class="fa-solid fa-couch"></i></span> Halls</a>
+            <a class="nav-item" href="Shows.aspx"><span class="icon"><i class="fa-solid fa-calendar"></i></span> Shows</a>
+            <a class="nav-item" href="Pricing.aspx"><span class="icon"><i class="fa-solid fa-dollar-sign"></i></span> Pricing</a>
+            <a class="nav-item" href="Tickets.aspx"><span class="icon"><i class="fa-solid fa-ticket"></i></span> Tickets</a>
             <div class="nav-section">Reports</div>
-            <a class="nav-item" href="Bookings.aspx"><span class="icon">🎟️</span> Bookings</a>
-            <a class="nav-item" href="Users.aspx"><span class="icon">👥</span> Users</a>
+            <a class="nav-item" href="Bookings.aspx"><span class="icon"><i class="fa-solid fa-receipt"></i></span> Bookings</a>
+            <a class="nav-item" href="Users.aspx"><span class="icon"><i class="fa-solid fa-users"></i></span> Users</a>
             <div class="nav-section">Complex Reports</div>
-            <a class="nav-item" href="ComplexUserTicket.aspx"><span class="icon">👤</span> User Tickets</a>
-            <a class="nav-item active" href="ComplexTheaterMovies.aspx"><span class="icon">🏛️</span> Theater Movies</a>
-            <a class="nav-item" href="ComplexOccupancy.aspx"><span class="icon">📊</span> Occupancy</a>
+            <a class="nav-item" href="ComplexUserTicket.aspx"><span class="icon"><i class="fa-solid fa-user"></i></span> User Tickets</a>
+            <a class="nav-item active" href="ComplexTheaterMovies.aspx"><span class="icon"><i class="fa-solid fa-building"></i></span> Theater Movies</a>
+            <a class="nav-item" href="ComplexOccupancy.aspx"><span class="icon"><i class="fa-solid fa-chart-pie"></i></span> Occupancy</a>
         </nav>
         <div class="sidebar-footer">
             <div class="admin-info">
@@ -149,7 +150,7 @@
         <div class="content">
 
             <div class="panel">
-                <div class="panel-header"><div class="panel-title">🏛️ Select a Theater</div></div>
+                <div class="panel-header"><div class="panel-title"><i class="fa-solid fa-building" style="margin-right:6px;"></i> Select a Theater</div></div>
                 <div class="panel-body">
                     <div class="selector-row">
                         <div class="field">
@@ -167,10 +168,10 @@
             <asp:Panel ID="pnlResults" runat="server" Visible="false">
 
                 <div class="theater-card">
-                    <div class="theater-icon">🏛️</div>
+                    <div class="theater-icon"><i class="fa-solid fa-building"></i></div>
                     <div class="theater-details">
                         <div class="theater-name"><asp:Literal ID="litTheaterName" runat="server" /></div>
-                        <div class="theater-city">📍 <asp:Literal ID="litTheaterCity" runat="server" /></div>
+                        <div class="theater-city"><i class="fa-solid fa-location-dot" style="margin-right:4px;"></i><asp:Literal ID="litTheaterCity" runat="server" /></div>
                     </div>
                     <div class="stat-pills">
                         <div class="stat-pill">
@@ -190,7 +191,7 @@
 
                 <div class="panel">
                     <div class="panel-header">
-                        <div class="panel-title">📅 All Scheduled Shows</div>
+                        <div class="panel-title"><i class="fa-solid fa-calendar" style="margin-right:6px;"></i> All Scheduled Shows</div>
                         <span class="total-badge">Total: <asp:Literal ID="litTotal" runat="server" Text="0" /></span>
                     </div>
 
@@ -211,8 +212,8 @@
                             <tr>
                                 <td>
                                     <%# Eval("POSTERIMAGE") != DBNull.Value && !string.IsNullOrEmpty(Eval("POSTERIMAGE").ToString())
-                                        ? "<img class='movie-poster' src='../Image/Movies/" + Eval("POSTERIMAGE") + "' onerror=\"this.style.display='none';this.nextSibling.style.display='flex';\" /><div class='poster-placeholder' style='display:none'>🎬</div>"
-                                        : "<div class='poster-placeholder'>🎬</div>" %>
+                                        ? "<img class='movie-poster' src='../Image/Movies/" + Eval("POSTERIMAGE") + "' onerror=\"this.style.display='none';this.nextSibling.style.display='flex';\" /><div class='poster-placeholder' style='display:none'><i class='fa-solid fa-film'></i></div>"
+                                        : "<div class='poster-placeholder'><i class='fa-solid fa-film'></i></div>" %>
                                 </td>
                                 <td>
                                     <div class="movie-title"><%# Eval("TITLE") %></div>
@@ -232,7 +233,7 @@
                     </asp:Repeater>
 
                     <asp:Panel ID="pnlEmpty" runat="server" CssClass="empty">
-                        <div class="empty-icon">📭</div>
+                        <div class="empty-icon"><i class="fa-solid fa-inbox" style="font-size:2.5rem; color:var(--muted);"></i></div>
                         <div>No shows scheduled at this theater yet.</div>
                     </asp:Panel>
                 </div>
@@ -241,7 +242,7 @@
 
             <asp:Panel ID="pnlPrompt" runat="server" Visible="true">
                 <div class="prompt-msg">
-                    <div class="prompt-icon">👆</div>
+                    <div class="prompt-icon"><i class="fa-solid fa-arrow-pointer" style="font-size:2.5rem; color:var(--muted);"></i></div>
                     <div>Select a theater above and click <strong style="color:var(--gold);">View Schedule</strong> to see its movies and showtimes.</div>
                 </div>
             </asp:Panel>

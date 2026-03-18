@@ -4,6 +4,7 @@
 <head runat="server">
     <title>KumariCinemas - Manage Pricing</title>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
@@ -36,7 +37,7 @@
         .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 24px; color: #999; text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: all 0.15s; border-left: 3px solid transparent; }
         .nav-item:hover { color: var(--text); background: var(--surface2); }
         .nav-item.active { color: var(--gold); border-left-color: var(--gold); background: rgba(232,180,0,0.06); }
-        .nav-item .icon { font-size: 1rem; width: 18px; text-align: center; }
+        .nav-item .icon { width: 18px; text-align: center; display:flex; align-items:center; justify-content:center; font-size:0.95rem; }
         .sidebar-footer { padding: 16px 24px; border-top: 1px solid var(--border); }
         .admin-info { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
         .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #111; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
@@ -84,11 +85,7 @@
         .type-badge { display: inline-block; background: rgba(232,180,0,0.1); color: var(--gold); border-radius: 20px; padding: 3px 12px; font-size: 0.78rem; font-weight: 600; }
         .empty { padding: 40px 20px; text-align: center; color: var(--muted); font-size: 0.85rem; }
         .editing-row td { background: rgba(232,180,0,0.04) !important; border-bottom: 1px solid rgba(232,180,0,0.2) !important; }
-        .hint-box { background: #1a1a1a; border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; margin-bottom: 20px; }
-        .hint-box p { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
-        .hint-examples { display: flex; gap: 8px; flex-wrap: wrap; }
-        .hint-chip { background: rgba(232,180,0,0.08); border: 1px solid rgba(232,180,0,0.2); border-radius: 20px; padding: 3px 12px; font-size: 0.75rem; color: #bbb; }
-    </style>
+        </style>
 </head>
 <body>
 <form id="form1" runat="server">
@@ -106,21 +103,21 @@
         </div>
         <nav class="sidebar-nav">
             <div class="nav-section">Main</div>
-            <a class="nav-item" href="Dashboard.aspx"><span class="icon">📊</span> Dashboard</a>
+            <a class="nav-item" href="Dashboard.aspx"><span class="icon"><i class="fa-solid fa-chart-line"></i></span> Dashboard</a>
             <div class="nav-section">Manage</div>
-            <a class="nav-item" href="Movies.aspx"><span class="icon">🎥</span> Movies</a>
-            <a class="nav-item" href="Theater.aspx"><span class="icon">🏛️</span> Theaters</a>
-            <a class="nav-item" href="Halls.aspx"><span class="icon">🪑</span> Halls</a>
-            <a class="nav-item" href="Shows.aspx"><span class="icon">📅</span> Shows</a>
-            <a class="nav-item active" href="Pricing.aspx"><span class="icon">💰</span> Pricing</a>
-            <a class="nav-item" href="Tickets.aspx"><span class="icon">🎫</span> Tickets</a>
+            <a class="nav-item" href="Movies.aspx"><span class="icon"><i class="fa-solid fa-film"></i></span> Movies</a>
+            <a class="nav-item" href="Theater.aspx"><span class="icon"><i class="fa-solid fa-building"></i></span> Theaters</a>
+            <a class="nav-item" href="Halls.aspx"><span class="icon"><i class="fa-solid fa-couch"></i></span> Halls</a>
+            <a class="nav-item" href="Shows.aspx"><span class="icon"><i class="fa-solid fa-calendar"></i></span> Shows</a>
+            <a class="nav-item active" href="Pricing.aspx"><span class="icon"><i class="fa-solid fa-dollar-sign"></i></span> Pricing</a>
+            <a class="nav-item" href="Tickets.aspx"><span class="icon"><i class="fa-solid fa-ticket"></i></span> Tickets</a>
             <div class="nav-section">Reports</div>
-            <a class="nav-item" href="Bookings.aspx"><span class="icon">🎟️</span> Bookings</a>
-            <a class="nav-item" href="Users.aspx"><span class="icon">👥</span> Users</a>
+            <a class="nav-item" href="Bookings.aspx"><span class="icon"><i class="fa-solid fa-receipt"></i></span> Bookings</a>
+            <a class="nav-item" href="Users.aspx"><span class="icon"><i class="fa-solid fa-users"></i></span> Users</a>
             <div class="nav-section">Complex Reports</div>
-            <a class="nav-item" href="ComplexUserTicket.aspx"><span class="icon">👤</span> User Tickets</a>
-            <a class="nav-item" href="ComplexTheaterMovies.aspx"><span class="icon">🏛️</span> Theater Movies</a>
-            <a class="nav-item" href="ComplexOccupancy.aspx"><span class="icon">📊</span> Occupancy</a>
+            <a class="nav-item" href="ComplexUserTicket.aspx"><span class="icon"><i class="fa-solid fa-user"></i></span> User Tickets</a>
+            <a class="nav-item" href="ComplexTheaterMovies.aspx"><span class="icon"><i class="fa-solid fa-building"></i></span> Theater Movies</a>
+            <a class="nav-item" href="ComplexOccupancy.aspx"><span class="icon"><i class="fa-solid fa-chart-pie"></i></span> Occupancy</a>
         </nav>
         <div class="sidebar-footer">
             <div class="admin-info">
@@ -146,18 +143,9 @@
 
             <div class="panel">
                 <div class="panel-header">
-                    <div class="panel-title">💰 Add Pricing Tier</div>
+                    <div class="panel-title"><i class="fa-solid fa-dollar-sign" style="margin-right:6px;"></i> Add Pricing Tier</div>
                 </div>
                 <div class="panel-body">
-                    <div class="hint-box">
-                        <p>Example tiers you can create:</p>
-                        <div class="hint-examples">
-                            <span class="hint-chip">Weekday Normal — Rs. 300</span>
-                            <span class="hint-chip">Weekday Premium — Rs. 500</span>
-                            <span class="hint-chip">Weekend Normal — Rs. 400</span>
-                            <span class="hint-chip">Weekend Premium — Rs. 600</span>
-                        </div>
-                    </div>
                     <div class="form-grid">
                         <div class="field">
                             <label>Pricing Type *</label>
@@ -178,7 +166,7 @@
 
             <div class="panel">
                 <div class="panel-header">
-                    <div class="panel-title">📋 All Pricing Tiers</div>
+                    <div class="panel-title"><i class="fa-solid fa-list" style="margin-right:6px;"></i> All Pricing Tiers</div>
                 </div>
                 <asp:GridView ID="gvPricing" runat="server"
                     AutoGenerateColumns="false"
@@ -210,15 +198,15 @@
                         <asp:TemplateField HeaderText="Actions">
                             <ItemTemplate>
                                 <div class="td-actions">
-                                    <asp:LinkButton runat="server" CommandName="Edit" CssClass="btn-edit">✏️ Edit</asp:LinkButton>
+                                    <asp:LinkButton runat="server" CommandName="Edit" CssClass="btn-edit"><i class="fa-solid fa-pen" style="margin-right:4px;"></i> Edit</asp:LinkButton>
                                     <asp:LinkButton runat="server" CommandName="Delete" CssClass="btn-danger"
-                                        OnClientClick="return confirm('Delete this pricing tier? Shows using it will lose their pricing.');">Delete</asp:LinkButton>
+                                        OnClientClick="return confirm('Delete this pricing tier? Shows using it will lose their pricing.');"><i class="fa-solid fa-trash" style="margin-right:4px;"></i> Delete</asp:LinkButton>
                                 </div>
                             </ItemTemplate>
                             <EditItemTemplate>
                                 <div class="td-actions">
-                                    <asp:LinkButton runat="server" CommandName="Update" CssClass="btn-save">✔ Save</asp:LinkButton>
-                                    <asp:LinkButton runat="server" CommandName="Cancel" CssClass="btn-cancel">✕ Cancel</asp:LinkButton>
+                                    <asp:LinkButton runat="server" CommandName="Update" CssClass="btn-save"><i class="fa-solid fa-check" style="margin-right:4px;"></i> Save</asp:LinkButton>
+                                    <asp:LinkButton runat="server" CommandName="Cancel" CssClass="btn-cancel"><i class="fa-solid fa-xmark" style="margin-right:4px;"></i> Cancel</asp:LinkButton>
                                 </div>
                             </EditItemTemplate>
                         </asp:TemplateField>

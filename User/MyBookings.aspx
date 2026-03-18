@@ -1,9 +1,10 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="MyBookings.aspx.cs" Inherits="KumariCinema.User.MyBookings" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="MyBookings.aspx.cs" Inherits="KumariCinema.User.MyBookings" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>KumariCinemas - My Bookings</title>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <style>
         * { margin:0; padding:0; box-sizing:border-box; }
         :root { --bg:#0d0d0d; --surface:#161616; --surface2:#1f1f1f; --border:#2a2a2a; --gold:#e8b400; --gold-dim:#a07d00; --text:#f0f0f0; --muted:#666; --danger:#e84040; --success:#40c070; }
@@ -41,7 +42,7 @@
         .btn-cancel { padding:5px 12px; background:transparent; color:var(--danger); border:1px solid var(--danger); border-radius:5px; font-size:0.75rem; cursor:pointer; font-family:'DM Sans',sans-serif; }
         .btn-cancel:hover { background:rgba(232,64,64,0.1); }
         .empty { padding:60px; text-align:center; color:var(--muted); }
-        .empty-icon { font-size:2.5rem; margin-bottom:12px; }
+        .empty-icon { font-size:2.5rem; margin-bottom:12px; color:var(--muted); }
     </style>
 </head>
 <body>
@@ -49,9 +50,9 @@
     <div class="topbar">
         <div class="logo">KUMARI CINEMAS</div>
         <div class="nav-links">
-            <a href="Userdashboard.aspx">🎬 Now Showing</a>
-            <a href="MyBookings.aspx" class="active">🎟️ My Bookings</a>
-            <a href="Profile.aspx">👤 Profile</a>
+            <a href="Userdashboard.aspx"><i class="fa-solid fa-clapperboard" style="margin-right:5px;"></i> Now Showing</a>
+            <a href="MyBookings.aspx" class="active"><i class="fa-solid fa-receipt" style="margin-right:5px;"></i> My Bookings</a>
+            <a href="Profile.aspx"><i class="fa-solid fa-user" style="margin-right:5px;"></i> Profile</a>
         </div>
         <div class="user-pill">
             <div class="avatar"><asp:Literal ID="litAvatar" runat="server" /></div>
@@ -112,19 +113,18 @@
                 </asp:TemplateField>
                 <asp:TemplateField HeaderText="Action">
                     <ItemTemplate>
-                        <asp:LinkButton ID="btnCancel" runat="server"
-                            CommandName="CancelBooking"
-                            CommandArgument='<%# Eval("BookingStatusID") %>'
-                            CssClass="btn-cancel"
-                            OnClientClick="return confirm('Cancel this booking?');"
-                            Text="Cancel" />
+                    <asp:LinkButton ID="btnCancel" runat="server"
+                    CommandName="CancelBooking"
+                    CommandArgument='<%# Eval("BookingStatusID") %>'
+                    CssClass="btn-cancel"
+                    OnClientClick="return confirm('Cancel this booking?');"><i class="fa-solid fa-xmark" style="margin-right:4px;"></i> Cancel</asp:LinkButton>
                     </ItemTemplate>
                 </asp:TemplateField>
             </Columns>
         </asp:GridView>
 
         <asp:Panel ID="pnlEmpty" runat="server" CssClass="empty" Visible="false">
-            <div class="empty-icon">🎟️</div>
+            <div class="empty-icon"><i class="fa-solid fa-ticket" style="font-size:2.5rem; color:var(--muted);"></i></div>
             <div>No bookings yet. <a href="Userdashboard.aspx" style="color:var(--gold);">Browse movies →</a></div>
         </asp:Panel>
     </div>

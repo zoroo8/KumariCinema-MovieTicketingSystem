@@ -105,24 +105,6 @@ namespace KumariCinema.Admin
         protected global::System.Web.UI.WebControls.Literal litUsers;
 
         /// <summary>
-        /// rptBookings control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Repeater rptBookings;
-
-        /// <summary>
-        /// pnlNoBookings control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlNoBookings;
-
-        /// <summary>
         /// rptShows control.
         /// </summary>
         /// <remarks>
@@ -141,39 +123,30 @@ namespace KumariCinema.Admin
         protected global::System.Web.UI.WebControls.Panel pnlNoShows;
 
         /// <summary>
-        /// litGenreLabels control.
+        /// rptBookings control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litGenreLabels;
+        protected global::System.Web.UI.WebControls.Repeater rptBookings;
 
         /// <summary>
-        /// litGenreData control.
+        /// pnlNoBookings control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litGenreData;
+        protected global::System.Web.UI.WebControls.Panel pnlNoBookings;
 
         /// <summary>
-        /// litStatusLabels control.
+        /// litChartScript control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litStatusLabels;
-
-        /// <summary>
-        /// litStatusData control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litStatusData;
+        protected global::System.Web.UI.WebControls.Literal litChartScript;
     }
 }

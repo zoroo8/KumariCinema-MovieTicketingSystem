@@ -4,6 +4,7 @@
 <head runat="server">
     <title>KumariCinemas - Occupancy Report</title>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
@@ -31,7 +32,7 @@
         .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 24px; color: #999; text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: all 0.15s; border-left: 3px solid transparent; }
         .nav-item:hover { color: var(--text); background: var(--surface2); }
         .nav-item.active { color: var(--gold); border-left-color: var(--gold); background: rgba(232,180,0,0.06); }
-        .nav-item .icon { font-size: 1rem; width: 18px; text-align: center; }
+        .nav-item .icon { width: 18px; text-align: center; display:flex; align-items:center; justify-content:center; font-size:0.95rem; }
         .sidebar-footer { padding: 16px 24px; border-top: 1px solid var(--border); }
         .admin-info { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
         .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #111; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
@@ -63,7 +64,7 @@
         /* Movie info card */
         .movie-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 24px; display: flex; align-items: center; gap: 20px; }
         .movie-poster { width: 60px; height: 84px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
-        .poster-placeholder { width: 60px; height: 84px; background: #2a2a2a; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
+        .poster-placeholder { width: 60px; height: 84px; background: #2a2a2a; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--gold); flex-shrink: 0; }
         .movie-details { flex: 1; }
         .movie-title-lg { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
         .movie-meta { font-size: 0.82rem; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
@@ -117,21 +118,21 @@
         </div>
         <nav class="sidebar-nav">
             <div class="nav-section">Main</div>
-            <a class="nav-item" href="Dashboard.aspx"><span class="icon">📊</span> Dashboard</a>
+            <a class="nav-item" href="Dashboard.aspx"><span class="icon"><i class="fa-solid fa-chart-line"></i></span> Dashboard</a>
             <div class="nav-section">Manage</div>
-            <a class="nav-item" href="Movies.aspx"><span class="icon">🎥</span> Movies</a>
-            <a class="nav-item" href="Theater.aspx"><span class="icon">🏛️</span> Theaters</a>
-            <a class="nav-item" href="Halls.aspx"><span class="icon">🪑</span> Halls</a>
-            <a class="nav-item" href="Shows.aspx"><span class="icon">📅</span> Shows</a>
-            <a class="nav-item" href="Pricing.aspx"><span class="icon">💰</span> Pricing</a>
-            <a class="nav-item" href="Tickets.aspx"><span class="icon">🎫</span> Tickets</a>
+            <a class="nav-item" href="Movies.aspx"><span class="icon"><i class="fa-solid fa-film"></i></span> Movies</a>
+            <a class="nav-item" href="Theater.aspx"><span class="icon"><i class="fa-solid fa-building"></i></span> Theaters</a>
+            <a class="nav-item" href="Halls.aspx"><span class="icon"><i class="fa-solid fa-couch"></i></span> Halls</a>
+            <a class="nav-item" href="Shows.aspx"><span class="icon"><i class="fa-solid fa-calendar"></i></span> Shows</a>
+            <a class="nav-item" href="Pricing.aspx"><span class="icon"><i class="fa-solid fa-dollar-sign"></i></span> Pricing</a>
+            <a class="nav-item" href="Tickets.aspx"><span class="icon"><i class="fa-solid fa-ticket"></i></span> Tickets</a>
             <div class="nav-section">Reports</div>
-            <a class="nav-item" href="Bookings.aspx"><span class="icon">🎟️</span> Bookings</a>
-            <a class="nav-item" href="Users.aspx"><span class="icon">👥</span> Users</a>
+            <a class="nav-item" href="Bookings.aspx"><span class="icon"><i class="fa-solid fa-receipt"></i></span> Bookings</a>
+            <a class="nav-item" href="Users.aspx"><span class="icon"><i class="fa-solid fa-users"></i></span> Users</a>
             <div class="nav-section">Complex Reports</div>
-            <a class="nav-item" href="ComplexUserTicket.aspx"><span class="icon">👤</span> User Tickets</a>
-            <a class="nav-item" href="ComplexTheaterMovies.aspx"><span class="icon">🏛️</span> Theater Movies</a>
-            <a class="nav-item active" href="ComplexOccupancy.aspx"><span class="icon">📊</span> Occupancy</a>
+            <a class="nav-item" href="ComplexUserTicket.aspx"><span class="icon"><i class="fa-solid fa-user"></i></span> User Tickets</a>
+            <a class="nav-item" href="ComplexTheaterMovies.aspx"><span class="icon"><i class="fa-solid fa-building"></i></span> Theater Movies</a>
+            <a class="nav-item active" href="ComplexOccupancy.aspx"><span class="icon"><i class="fa-solid fa-chart-pie"></i></span> Occupancy</a>
         </nav>
         <div class="sidebar-footer">
             <div class="admin-info">
@@ -156,7 +157,7 @@
         <div class="content">
 
             <div class="panel">
-                <div class="panel-header"><div class="panel-title">🎬 Select a Movie</div></div>
+                <div class="panel-header"><div class="panel-title"><i class="fa-solid fa-clapperboard" style="margin-right:6px;"></i> Select a Movie</div></div>
                 <div class="panel-body">
                     <div class="selector-row">
                         <div class="field">
@@ -179,15 +180,15 @@
                     <div class="movie-details">
                         <div class="movie-title-lg"><asp:Literal ID="litMovieTitle" runat="server" /></div>
                         <div class="movie-meta">
-                            <span>🎭 <asp:Literal ID="litGenre" runat="server" /></span>
-                            <span>🌐 <asp:Literal ID="litLanguage" runat="server" /></span>
-                            <span>⏱️ <asp:Literal ID="litDuration" runat="server" /> min</span>
+                            <span><i class="fa-solid fa-masks-theater" style="margin-right:4px;"></i><asp:Literal ID="litGenre" runat="server" /></span>
+                            <span><i class="fa-solid fa-globe" style="margin-right:4px;"></i><asp:Literal ID="litLanguage" runat="server" /></span>
+                            <span><i class="fa-regular fa-clock" style="margin-right:4px;"></i><asp:Literal ID="litDuration" runat="server" /> min</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="note-box">
-                    📌 <strong>Note:</strong> Occupancy % is calculated as <strong>paid tickets ÷ hall capacity × 100</strong>. Only bookings with payment status <strong>PAID</strong> are counted. Rankings are aggregated across all shows of this movie per theater.
+                    <i class="fa-solid fa-thumbtack" style="margin-right:6px; color:var(--gold);"></i><strong>Note:</strong> Occupancy % is calculated as <strong>paid tickets ÷ hall capacity × 100</strong>. Only bookings with payment status <strong>PAID</strong> are counted. Rankings are aggregated across all shows of this movie per theater.
                 </div>
 
                 <!-- Podium -->
@@ -196,7 +197,7 @@
                 </asp:Panel>
 
                 <asp:Panel ID="pnlEmpty" runat="server" CssClass="empty" Visible="false">
-                    <div class="empty-icon">📊</div>
+                    <div class="empty-icon"><i class="fa-solid fa-chart-bar" style="font-size:2.5rem; color:var(--muted);"></i></div>
                     <div>No paid bookings found for this movie yet.</div>
                 </asp:Panel>
 
@@ -204,7 +205,7 @@
 
             <asp:Panel ID="pnlPrompt" runat="server" Visible="true">
                 <div class="prompt-msg">
-                    <div class="prompt-icon">👆</div>
+                    <div class="prompt-icon"><i class="fa-solid fa-arrow-pointer" style="font-size:2.5rem; color:var(--muted);"></i></div>
                     <div>Select a movie above and click <strong style="color:var(--gold);">View Occupancy</strong> to see the top 3 theaters by seat fill rate.</div>
                 </div>
             </asp:Panel>
