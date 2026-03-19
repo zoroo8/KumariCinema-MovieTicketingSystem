@@ -1,7 +1,7 @@
 # KumariCinemas – Web-Based Movie Ticketing System
 
 A web-based movie ticket booking and cinema management system developed using **ASP.NET WebForms with C#** and **Oracle Database**.  
-The project was built as part of a university coursework assignment focused on **database design, normalization, ER modeling, and web-based database application development**.
+The project was built focused on **database design, normalization, ER modeling, and web-based database application development**.
 
 The system allows users to browse movies, view showtimes, and book tickets, while administrators can manage movies, theaters, halls, pricing, and bookings through a centralized dashboard.
 
