@@ -292,6 +292,3 @@ Web.config
 5. Insert sample data using SQL INSERT statements.
 
 6. Run the application using IIS Express or Local IIS from Visual Studio.
-
-```bash
-git clone https://github.com/yourusername/KumariCinemas.git
